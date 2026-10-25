@@ -172,6 +172,44 @@
   .sec-title { font-size: 26px; font-weight: 900; letter-spacing: -0.6px; margin-bottom: 6px; }
   .sec-sub { font-size: 14px; color: var(--ink-mute); font-weight: 500; margin-bottom: 20px; line-height: 1.6; }
 
+  /* 길찾기 */
+  .guide { margin-bottom: 48px; }
+  .guide-box { background: var(--white); border: 1.5px solid var(--border); border-radius: 20px; padding: 26px 28px; }
+  .g-dots { display: flex; gap: 6px; margin-bottom: 14px; }
+  .g-dots span { width: 22px; height: 4px; border-radius: 2px; background: var(--border); }
+  .g-dots span.on { background: var(--accent); }
+  .g-q { font-size: 20px; font-weight: 900; letter-spacing: -0.4px; margin-bottom: 14px; }
+  .g-sub { font-size: 13.5px; color: var(--ink-mute); font-weight: 500; margin: -6px 0 14px; line-height: 1.6; }
+  .g-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+  .g-opt {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; cursor: pointer;
+    font-family: inherit; color: var(--ink); background: var(--bg); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 14px 16px; transition: all 0.15s ease;
+  }
+  .g-opt:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .g-opt.guess { border-color: var(--accent); background: var(--white); }
+  .g-opt-t { font-size: 15.5px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.4; }
+  .g-opt-t em { font-style: normal; font-size: 11px; font-weight: 800; color: var(--white); background: var(--accent); border-radius: 6px; padding: 2px 6px; margin-left: 4px; vertical-align: 2px; }
+  .g-opt-d { font-size: 12.5px; font-weight: 500; color: var(--ink-mute); line-height: 1.5; }
+  .g-route { list-style: none; display: grid; gap: 10px; }
+  .g-route.pick { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .g-step {
+    display: flex; align-items: center; gap: 14px; text-decoration: none; background: var(--bg);
+    border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; transition: all 0.15s ease; height: 100%;
+  }
+  .g-step:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .g-num { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--dark-warm); color: var(--white); font-weight: 900; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+  .g-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .g-step-q { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+  .g-step-name { font-size: 16.5px; font-weight: 900; letter-spacing: -0.4px; }
+  .g-pass { font-size: 11px; font-weight: 800; color: var(--green); background: #E3E8DF; border-radius: 6px; padding: 2px 7px; margin-left: 4px; vertical-align: 2px; white-space: nowrap; }
+  .g-step-w { font-size: 13px; font-weight: 500; color: var(--ink-soft); line-height: 1.55; }
+  .g-arrow { color: var(--accent); font-weight: 900; font-size: 18px; flex-shrink: 0; }
+  .g-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .g-nav button { font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--white); color: var(--ink-soft); }
+  .g-nav button:hover { border-color: var(--accent); color: var(--accent); }
+  .g-nav .g-share { margin-left: auto; }
+
   /* 빠른 찾기 */
   .quick { margin-bottom: 48px; }
   .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -271,6 +309,10 @@
     .hero-desc br { display: none; }
     .top-cta { padding: 16px; margin-bottom: 32px; }
     .grid, .quick-grid { grid-template-columns: 1fr; }
+    .guide-box { padding: 20px 16px; }
+    .g-opts, .g-route.pick { grid-template-columns: 1fr; }
+    .g-step { padding: 12px 14px; gap: 12px; }
+    .g-nav .g-share { margin-left: 0; }
     .sec-title { font-size: 22px; }
     .cat-desc { display: none; }
     .tool { min-height: 0; padding: 20px; }
@@ -325,6 +367,14 @@
       </a>
     </div>
   </div>
+
+  <!-- 길찾기 -->
+  <section class="guide" aria-labelledby="guide-title">
+    <div class="step-label"><div class="step-line"></div><span class="step-text">길찾기</span></div>
+    <h2 class="sec-title" id="guide-title">어떤 계산기부터 쓰면 될지 골라 드려요</h2>
+    <p class="sec-sub">버튼 2~3번만 누르면, 내 상황에 맞는 계산기를 쓰는 순서대로 보여 드립니다.</p>
+    <div class="guide-box" id="guide-box" aria-live="polite"><noscript>자바스크립트를 켜면 길찾기를 쓸 수 있습니다. 아래 전체 목록에서 골라 주세요.</noscript></div>
+  </section>
 
   <!-- 빠른 찾기 -->
   <section class="quick" aria-labelledby="quick-title">
@@ -761,6 +811,7 @@
   </footer>
 </div>
 
+<script src="guide.js"></script>
 <script>
 (function () {
   var chips = document.querySelectorAll('.chip');

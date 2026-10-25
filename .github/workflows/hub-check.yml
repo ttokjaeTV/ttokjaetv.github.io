@@ -32,6 +32,9 @@ jobs:
       - name: profile-v1.js 시험 (내 정보 이어쓰기)
         run: node tests/profile-test.js
 
+      - name: 길찾기 시험 (모든 카드가 길찾기에 들어 있는지)
+        run: node tests/guide-test.js
+
       - name: fill-v1.js 시험
         run: |
           for f in rules/v*/rules.js; do node rules/tests/fill-test.js --rules "$f" || exit 1; done
