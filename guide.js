@@ -54,7 +54,8 @@
     div: { q: '배당에서 무엇이 궁금하세요?', opts: [
       { t: '월배당 목표, 언제쯤 될까', go: 'r:div.goal' },
       { t: '여러 종목을 섞으면 얼마 받을까', go: 'r:div.mix' },
-      { t: '커버드콜 분배금으로 생활하기', go: 'r:div.cc' }
+      { t: '커버드콜 분배금으로 생활하기', go: 'r:div.cc' },
+      { t: '미국 월분배 ETF, 실제 얼마 줬나', d: 'JEPQ · JEPI · SPYI · QQQI', go: 'r:div.tracker' }
     ] },
     etf: { q: '무엇을 고르거나 계산하고 싶으세요?', opts: [
       { t: '이 ETF, 어느 계좌에서 살까', go: 'r:etf.account' },
@@ -155,6 +156,12 @@
       { s: 'covered-call', w: '분배금으로 생활할 때 본주보다 자산이 남는지 비교합니다.' },
       { s: 'fin-income-tax', w: '분배금이 많아지면 세금·건보료가 얼마나 늘지 봅니다.' },
       { s: 'montly-div', w: '월배당 ETF들의 실제 분배금 기록을 확인합니다.' }
+    ] },
+    'div.tracker': { t: '미국 월분배 ETF 분배금 보기', pick: true, steps: [
+      { s: 'jepq-tracker', w: 'JEPQ(나스닥 프리미엄 인컴)의 월 분배금 기록.' },
+      { s: 'jepi-tracker', w: 'JEPI(S&P500 중심 프리미엄 인컴)의 월 분배금 기록.' },
+      { s: 'spyi-tracker', w: 'SPYI(S&P500 하이인컴)의 월 분배금 기록.' },
+      { s: 'qqqi-tracker', w: 'QQQI(나스닥100 하이인컴)의 월 분배금 기록.' }
     ] },
     'etf.account': { t: 'ETF 살 계좌 고르기', steps: [
       { s: 'etf-selector', w: '이 ETF를 ISA·연금저축·IRP·일반계좌 중 어디서 사야 유리한지 봅니다.' },
