@@ -35,7 +35,6 @@
     on: false,                                               // ← 판매 시작할 때 true
     shopUrl: 'https://ttokjaetv.github.io/lecture-room/tools-shop.html',
     loginUrl: 'https://ttokjaetv.github.io/lecture-room/classroom.html',
-    price: '월 8,900원',
     previewKey: 'tjlock-preview',
     testKey: 'tjlock-test',
     // 강의실과 같은 Supabase (공개용 키 — secret 키 절대 금지)
@@ -144,7 +143,7 @@
   function card(label) {
     return '<span class="tjl-tag">🔒 투자 Tool 멤버십</span>' +
       '<p class="tjl-t">' + esc(label || '멤버십 전용 기능') + '</p>' +
-      '<p class="tjl-d">기본 계산은 무료예요. 이 기능은 멤버십 회원(' + esc(LOCK.price) + ')에게 열립니다.<br>내 강의실 계정으로 로그인하면 바로 쓸 수 있어요.</p>' +
+      '<p class="tjl-d">기본 계산은 무료예요. 이 기능은 멤버십 회원에게 열립니다.<br>내 강의실 계정으로 로그인하면 바로 쓸 수 있어요.</p>' +
       '<div class="tjl-acts"><a class="tjl-go" href="' + LOCK.shopUrl + '" target="_blank" rel="noopener">멤버십 알아보기</a><a class="tjl-in" href="' + LOCK.loginUrl + '" target="_blank" rel="noopener">로그인</a></div>';
   }
 
